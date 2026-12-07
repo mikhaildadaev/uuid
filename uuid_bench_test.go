@@ -21,7 +21,6 @@ import (
 	"time"
 )
 
-// Бенчмарки компонентов
 func Benchmark_NewV1(b *testing.B) {
 	b.Run("Multi", func(b *testing.B) {
 		b.ResetTimer()
