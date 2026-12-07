@@ -21,7 +21,6 @@ import (
 	"github.com/mikhaildadaev/uuid"
 )
 
-// Примеры использования публичных функций
 func ExampleNewNull() {
 	un := uuid.NewNull()
 	fmt.Println(un.IsZero())
@@ -449,7 +448,7 @@ func ExampleUUID_Value() {
 	// 01968727-8c7e-8000-87cb-bdba4f634d9f
 }
 
-// Приватные переменные
+// Private variables
 var (
 	uuidName     = "github.com/mikhaildadaev/uuid"
 	uuidNode     = 1995
