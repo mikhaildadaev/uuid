@@ -20,7 +20,7 @@ import (
 	"encoding/json"
 )
 
-// Публичные методы
+// Public methods
 func (uuid *UUID) MarshalBinary() ([]byte, error) {
 	if uuid.IsZero() {
 		return nil, nil
