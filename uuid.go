@@ -28,26 +28,7 @@ import (
 	"time"
 )
 
-// Приватные интерфейсы
-type clock interface {
-	now() time.Time
-}
-
-// Приватные структуры
-type clockMock struct {
-	time time.Time
-}
-type clockReal struct{}
-type poolBuffer struct {
-	buf []byte
-	pos atomic.Uint32
-}
-type version struct {
-	lastSequence *atomic.Uint32
-	lastTime     *atomic.Uint64
-}
-
-// Приватные константы
+// Private constants
 const (
 	bitMulticast     = 0x01
 	bitLocal         = 0x02
@@ -79,7 +60,7 @@ const (
 	variantReserved  = 3
 )
 
-// Приватные переменные
+// Private variables
 var (
 	cacheGID      atomic.Uint32
 	cacheUID      atomic.Uint32
@@ -138,7 +119,26 @@ var (
 	}
 )
 
-// Приватные функции
+// Private интерфейсы
+type clock interface {
+	now() time.Time
+}
+
+// Private structures
+type clockMock struct {
+	time time.Time
+}
+type clockReal struct{}
+type poolBuffer struct {
+	buf []byte
+	pos atomic.Uint32
+}
+type version struct {
+	lastSequence *atomic.Uint32
+	lastTime     *atomic.Uint64
+}
+
+// Private functions
 func encodeHex(buf []byte, uuid UUID) {
 	buf[0] = hexTable[uuid[0]>>4]
 	buf[1] = hexTable[uuid[0]&0x0f]
@@ -356,7 +356,7 @@ func waitTime(d time.Duration) {
 	}
 }
 
-// Приватные методы
+// Private methods
 func (clockMock *clockMock) add(d time.Duration) {
 	clockMock.time = clockMock.time.Add(d)
 }
