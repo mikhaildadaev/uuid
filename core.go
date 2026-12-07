@@ -26,6 +26,9 @@ import (
 	"time"
 )
 
+// Public types
+type UUID [16]byte
+
 // Public constants
 const (
 	Author  = "Mikhail Dadaev"
@@ -52,9 +55,6 @@ var (
 	NullUUIDBinary = [16]byte{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
 	NullUUIDString = "00000000-0000-0000-0000-000000000000"
 )
-
-// Public types
-type UUID [16]byte
 
 // Public structures
 type NullUUID struct {
