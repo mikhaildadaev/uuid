@@ -26,22 +26,13 @@ import (
 	"time"
 )
 
-// Публичные типы
-type UUID [16]byte
-
-// Публичные структуры
-type NullUUID struct {
-	UUID  UUID
-	Valid bool
-}
-
-// Публичные константы
+// Public constants
 const (
 	Author  = "Mikhail Dadaev"
 	Version = "1.26.11"
 )
 
-// Публичные переменные
+// Public variables
 var (
 	ErrInvalidUUIDLength   = errors.New("invalid UUID length")
 	ErrInvalidUUIDMAC      = errors.New("invalid UUID mac")
@@ -62,7 +53,16 @@ var (
 	NullUUIDString = "00000000-0000-0000-0000-000000000000"
 )
 
-// Публичные функции
+// Public types
+type UUID [16]byte
+
+// Public structures
+type NullUUID struct {
+	UUID  UUID
+	Valid bool
+}
+
+// Public constructors
 func NewNull() NullUUID {
 	return NullUUID{Valid: false}
 }
@@ -239,6 +239,8 @@ func NewV8(nodeID int) UUID {
 	binary.BigEndian.PutUint16(uuid[8:10], uint16(nodeID)&maxV8NodeID|bitVRFC4122<<8)
 	return uuid
 }
+
+// Public functions
 func GetAuthor() string {
 	return Author
 }
@@ -261,7 +263,7 @@ func Parse(str string) (UUID, error) {
 	return ui, nil
 }
 
-// Публичные методы
+// Public methods
 func (nulluuid NullUUID) IsZero() bool {
 	return !nulluuid.Valid || nulluuid.UUID.IsZero()
 }
