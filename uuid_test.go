@@ -25,7 +25,6 @@ import (
 	"time"
 )
 
-// Тесты проверок копонентов
 func Test_Core_Info(t *testing.T) {
 	testCases := []struct {
 		name string
@@ -1284,7 +1283,7 @@ func Test_UUID_Init(t *testing.T) {
 	}
 }
 
-// Приватные переменные
+// Private variables
 var (
 	testNameString               = "md.local"
 	testNodeID                   = 1995
@@ -1324,7 +1323,7 @@ var (
 	testUUIDVUText               = "01968727-8c7e-8000-87cb-bdba4f634d9f"
 )
 
-// Приватные функции
+// Private functions
 func must(uuid UUID, err error) UUID {
 	if err != nil {
 		panic(err)
