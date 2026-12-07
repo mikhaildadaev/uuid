@@ -19,7 +19,7 @@ import (
 	"database/sql/driver"
 )
 
-// Публичные методы
+// Public methods
 func (uuid *UUID) Scan(src any) error {
 	un, valid, err := scanUUID(src)
 	if err != nil {
@@ -52,7 +52,7 @@ func (nulluuid NullUUID) Value() (driver.Value, error) {
 	return nulluuid.UUID.String(), nil
 }
 
-// Приватные функции
+// Private functions
 func scanUUID(src any) (UUID, bool, error) {
 	if src == nil {
 		return UUID{}, false, nil
