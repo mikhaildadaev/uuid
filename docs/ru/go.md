@@ -11,7 +11,7 @@ go get github.com/mikhaildadaev/uuid
 Последняя стабильная версия `uuid` — **v1.26.12**.
 :::
 
-## Run Test 
+## Run Tests
 ```bash
 go test ./...
 go test -bench=. ./...
