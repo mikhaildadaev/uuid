@@ -14,7 +14,7 @@ Returns `true` if the NullUUID is invalid (SQL NULL) or the underlying UUID is t
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.IsZero())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+nu.Scan(uuidV8String)
 fmt.Println(nu.IsZero())
 ```
 **Result:**
@@ -28,7 +28,9 @@ Returns the canonical text form (8-4-4-4-12) for a valid UUID, or `00000000-0000
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.String())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 fmt.Println(nu.String())
 ```
 **Result:**
@@ -42,7 +44,9 @@ Validates the NullUUID. Returns `nil` for both null and valid UUIDs (null is con
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.Validate())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 fmt.Println(nu.Validate())
 ```
 **Result:**
@@ -55,7 +59,6 @@ fmt.Println(nu.Validate())
 ### Bytes
 Returns the UUID as a 16-byte slice.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -70,7 +73,6 @@ fmt.Printf("%x\n", uu.Bytes())
 ### Equal
 Compares two UUIDs for equality. Returns true if both UUIDs represent the same value.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
 	fmt.Println(err)
@@ -86,7 +88,6 @@ true
 ### Info
 Returns a human-readable summary of the UUID: version, variant, timestamp, sequence, node, and POSIX.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -132,8 +133,6 @@ fmt.Println(u8.Node())
 ### Posix
 Returns the POSIX UID/GID for UUID version V2. Returns 0 for other versions.
 ```go
-uuidPosType := 0
-uuidPosValue := 501
 u2 := uuid.NewV2(uuidPosType, uuidPosValue)
 fmt.Println(u2.Posix())
 ```
@@ -145,7 +144,6 @@ UID 501
 ### Sequence
 Returns the clock sequence field for UUID versions V1, V2, V6, and V7. Returns 0 for other versions.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -160,7 +158,6 @@ fmt.Println(uu.Sequence())
 ### String
 Returns the UUID in its canonical text form: 8-4-4-4-12 hex digits with hyphens.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -175,7 +172,6 @@ fmt.Println(uu.String())
 ### Timestamp
 Returns the timestamp embedded in UUID versions V1, V2, V6, and V7. Returns a zero time for other versions.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -190,7 +186,6 @@ fmt.Println(uu.Timestamp())
 ### Validate
 Validates the UUID and returns the UUID version on success, or an error on failure.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -205,7 +200,6 @@ fmt.Println(uu.Validate())
 ### Variant
 Returns the UUID variant number. Valid UUIDs return 1 (RFC 4122 standard).
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -220,7 +214,6 @@ fmt.Println(uu.Variant())
 ### Version
 Returns the UUID version number (1 through 8). Returns 0 for a null UUID.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)

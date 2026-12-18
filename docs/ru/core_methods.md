@@ -15,7 +15,7 @@ outline: deep
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.IsZero())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+nu.Scan(uuidV8String)
 fmt.Println(nu.IsZero())
 ```
 **Result:**
@@ -29,7 +29,9 @@ false
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.String())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 fmt.Println(nu.String())
 ```
 **Result:**
@@ -43,7 +45,9 @@ fmt.Println(nu.String())
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.Validate())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 fmt.Println(nu.Validate())
 ```
 **Result:**
@@ -56,7 +60,6 @@ fmt.Println(nu.Validate())
 ### Bytes
 Возвращает UUID в виде 16-байтового среза.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -71,7 +74,6 @@ fmt.Printf("%x\n", uu.Bytes())
 ### Equal
 Сравнивает два UUID на равенство. Возвращает true, если оба UUID представляют одно и то же значение.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
 	fmt.Println(err)
@@ -87,7 +89,6 @@ true
 ### Info
 Возвращает удобочитаемую сводку UUID: версию, вариант, метку времени, последовательность, узел и POSIX.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -133,8 +134,6 @@ fmt.Println(u8.Node())
 ### Posix
 Возвращает POSIX UID/GID для UUID версии V2. Возвращает 0 для других версий.
 ```go
-uuidPosType := 0
-uuidPosValue := 501
 u2 := uuid.NewV2(uuidPosType, uuidPosValue)
 fmt.Println(u2.Posix())
 ```
@@ -146,7 +145,6 @@ UID 501
 ### Sequence
 Возвращает поле тактовой последовательности для UUID версий V1, V2, V6 и V7. Возвращает 0 для других версий.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -161,7 +159,6 @@ fmt.Println(uu.Sequence())
 ### String
 Возвращает UUID в канонической текстовой форме: 8-4-4-4-12 шестнадцатеричных цифр с дефисами.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -176,7 +173,6 @@ fmt.Println(uu.String())
 ### Timestamp
 Возвращает метку времени, встроенную в UUID версий V1, V2, V6 и V7. Возвращает нулевое время для других версий.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -191,7 +187,6 @@ fmt.Println(uu.Timestamp())
 ### Validate
 Проверяет UUID и возвращает версию UUID при успехе или ошибку при неудаче.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -206,7 +201,6 @@ fmt.Println(uu.Validate())
 ### Variant
 Возвращает номер варианта UUID. Действительные UUID возвращают 1 (стандарт RFC 4122).
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -221,7 +215,6 @@ fmt.Println(uu.Variant())
 ### Version
 Возвращает номер версии UUID (от 1 до 8). Возвращает 0 для null UUID.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)

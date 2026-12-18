@@ -17,9 +17,7 @@ data, err := nu.MarshalBinary()
 if err != nil {
     fmt.Println(err)
 }
-// nil slice prints as empty string with %x
 fmt.Printf("%x\n", data)
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 nu.Scan(uuidV8String)
 data, err = nu.MarshalBinary()
 if err != nil {
@@ -39,14 +37,15 @@ fmt.Printf("%x\n", data)
 var nu uuid.NullUUID
 data, err := nu.MarshalJSON()
 if err != nil {
-    fmt.Println(err)
+	fmt.Println(err)
 }
 fmt.Println(string(data))
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
-nu.Scan(uuidV8String)
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 data, err = nu.MarshalJSON()
 if err != nil {
-    fmt.Println(err)
+	fmt.Println(err)
 }
 fmt.Println(string(data))
 ```
@@ -62,14 +61,13 @@ null
 var nu uuid.NullUUID
 data, err := nu.MarshalText()
 if err != nil {
-    fmt.Println(err)
+	fmt.Println(err)
 }
 fmt.Println(string(data))
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 nu.Scan(uuidV8String)
 data, err = nu.MarshalText()
 if err != nil {
-    fmt.Println(err)
+	fmt.Println(err)
 }
 fmt.Println(string(data))
 ```
@@ -83,16 +81,13 @@ null
 Декодирует NullUUID из 16-байтового бинарного представления. Пустой слайс устанавливает `Valid` в false. Устанавливает Valid в зависимости от входных данных.
 ```go
 var nu uuid.NullUUID
-data := []byte{}
-if err := nu.UnmarshalBinary(data); err != nil {
+if err := nu.UnmarshalBinary(uuidV8Nil); err != nil {
 	fmt.Println(err)
 }
 fmt.Println("Valid:", nu.Valid)
 fmt.Println("UUID:", nu.UUID)
-uuidV8Binary := []byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
-err := nu.UnmarshalBinary(uuidV8Binary)
-if err != nil {
-    fmt.Println(err)
+if err := nu.UnmarshalBinary(uuidV8Binary); err != nil {
+	fmt.Println(err)
 }
 fmt.Println("Valid:", nu.Valid)
 fmt.Println("UUID:", nu.UUID)
@@ -109,13 +104,11 @@ UUID: 01968727-8c7e-8000-87cb-bdba4f634d9f
 Декодирует NullUUID из Json-строки. Принимает `null` как SQL NULL или корректную строку UUID.
 ```go
 var nu uuid.NullUUID
-data := []byte(`null`)
-if err := nu.UnmarshalJSON(data); err != nil {
+if err := nu.UnmarshalJSON(uuidV8Null); err != nil {
 	fmt.Println(err)
 }
 fmt.Println("Valid:", nu.Valid)
 fmt.Println("UUID:", nu.UUID)
-uuidV8Json := []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
 err := nu.UnmarshalJSON(uuidV8Json)
 if err != nil {
     fmt.Println(err)
@@ -135,21 +128,12 @@ UUID: 01968727-8c7e-8000-87cb-bdba4f634d9f
 Декодирует NullUUID из канонической текстовой формы. Принимает пустую строку или `null` как SQL NULL.
 ```go
 var nu uuid.NullUUID
-data := []byte("")
-if err := nu.UnmarshalText(data); err != nil {
+if err := nu.UnmarshalText(uuidV8Nil); err != nil {
 	fmt.Println(err)
 }
 fmt.Println("Valid:", nu.Valid)
 fmt.Println("UUID:", nu.UUID)
-// Also accepts "null"
-err := nu.UnmarshalText([]byte("null"))
-if err != nil {
-    fmt.Println(err)
-}
-fmt.Println("Valid:", nu.Valid)
-uuidV8Text := []byte("01968727-8c7e-8000-87cb-bdba4f634d9f")
-err = nu.UnmarshalText(uuidV8Text)
-if err != nil {
+if err := nu.UnmarshalText(uuidV8Text); err != nil {
     fmt.Println(err)
 }
 fmt.Println("Valid:", nu.Valid)
@@ -159,7 +143,6 @@ fmt.Println("UUID:", nu.UUID)
 ```text
 Valid: false
 UUID: 00000000-0000-0000-0000-000000000000
-Valid: false
 Valid: true
 UUID: 01968727-8c7e-8000-87cb-bdba4f634d9f
 ```
@@ -240,10 +223,8 @@ fmt.Println(string(data))
 Декодирует UUID из 16-байтового бинарного представления. Возвращает ошибку, если входные данные не ровно 16 байтов.
 ```go
 var uu uuid.UUID
-uuidV8Binary := []byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
-err := uu.UnmarshalBinary(uuidV8Binary)
-if err != nil {
-    fmt.Println(err)
+if err := uu.UnmarshalBinary(uuidV8Binary); err != nil {
+	fmt.Println(err)
 }
 fmt.Println(uu.String())
 ```
@@ -256,15 +237,12 @@ fmt.Println(uu.String())
 Декодирует UUID из Json-строки. Принимает только форму в кавычках (`"..."`). `null` возвращает `ErrNullUUIDNotAllowed`, так как `UUID` не nullable — используйте NullUUID для nullable UUID.
 ```go
 var uu uuid.UUID
-uuidV8Json := []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
-err := uu.UnmarshalJSON(uuidV8Json)
-if err != nil {
-    fmt.Println(err)
+if err := uu.UnmarshalJSON(uuidV8Json); err != nil {
+	fmt.Println(err)
 }
 fmt.Println(uu.String())
-err = uu.UnmarshalJSON([]byte(`null`))
-if err != nil {
-    fmt.Println(err)
+if err := uu.UnmarshalJSON(uuidV8Null); err != nil {
+	fmt.Println(err)
 }
 ```
 **Result:**
@@ -279,9 +257,7 @@ null UUID not allowed
 
 ```go
 var uu uuid.UUID
-uuidV8Text := []byte("01968727-8c7e-8000-87cb-bdba4f634d9f")
-err := uu.UnmarshalText(uuidV8Text)
-if err != nil {
+if err := uu.UnmarshalText(uuidV8Text); err != nil {
     fmt.Println(err)
 }
 fmt.Println(uu.String())

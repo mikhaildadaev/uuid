@@ -8,7 +8,7 @@ go get github.com/mikhaildadaev/uuid/v2
 ```
 
 ::: info **Info**
-The latest stable version of `uuid` is **v2.0.1**
+The latest stable version of `uuid` is **v2.0.2**
 :::
 
 ## Run Tests

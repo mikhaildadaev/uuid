@@ -8,7 +8,7 @@ go get github.com/mikhaildadaev/uuid/v2
 ```
 
 ::: info **关于**
-`uuid` 的最新稳定版本是 **v2.0.1**
+`uuid` 的最新稳定版本是 **v2.0.2**
 :::
 
 ## Run Tests

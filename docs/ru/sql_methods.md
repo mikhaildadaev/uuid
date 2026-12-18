@@ -18,7 +18,6 @@ if err := nu.Scan(nil); err != nil {
 }
 fmt.Println("Valid:", nu.Valid)
 fmt.Println("UUID:", nu.UUID)
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 if err := nu.Scan(uuidV8String); err != nil {
     fmt.Println(err)
 }
@@ -39,7 +38,6 @@ UUID: 01968727-8c7e-8000-87cb-bdba4f634d9f
 var nu uuid.NullUUID
 value, _ := nu.Value()
 fmt.Println(value)
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 if err := nu.Scan(uuidV8String); err != nil {
     fmt.Println(err)
 }
@@ -57,15 +55,12 @@ fmt.Println(value)
 Реализует интерфейс `sql.Scanner`. Декодирует UUID из значения базы данных — принимает строку, слайс из 16 байтов или более длинный слайс байтов, который трактуется как строковая форма. `nil` (SQL NULL) возвращает `ErrNullUUIDNotAllowed`, потому что `UUID` не является nullable-типом — для nullable-колонок используйте `NullUUID`. Возвращает ошибку, если значение не удаётся разобрать.
 ```go
 var uu uuid.UUID
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
-err := uu.Scan(uuidV8String)
-if err != nil {
-    fmt.Println(err)
+if err := uu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
 }
 fmt.Println(uu.String())
-err = uu.Scan(nil)
-if err != nil {
-    fmt.Println(err)
+if err := uu.Scan(nil); err != nil {
+	fmt.Println(err)
 }
 ```
 **Result:**
@@ -77,7 +72,6 @@ null UUID not allowed
 ### Value
 Реализует интерфейс `driver.Valuer`. Кодирует UUID в значение, пригодное для хранения в базе данных. Всегда возвращает строковую форму UUID, включая нулевой UUID — SQL NULL возвращает только `NullUUID`. Чтобы сохранить NULL, используйте `NullUUID`.
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)

@@ -8,14 +8,13 @@ outline: deep
 本页记录了 UUID 和 NullUUID 上可用的所有实例方法——从 **String** 和 **Version** 等基本操作，到 **Timestamp**、**Node** 和 **Sequence** 等高级元数据提取。每个方法适用于所有 UUID 版本，V1 至 V8。
 :::
 
-
 ## NULLUUID
 ### IsZero
 如果 NullUUID 无效（SQL NULL）或底层 UUID 为零值，则返回 `true`。
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.IsZero())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+nu.Scan(uuidV8String)
 fmt.Println(nu.IsZero())
 ```
 **Result:**
@@ -29,7 +28,9 @@ false
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.String())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 fmt.Println(nu.String())
 ```
 **Result:**
@@ -43,7 +44,9 @@ fmt.Println(nu.String())
 ```go
 var nu uuid.NullUUID
 fmt.Println(nu.Validate())
-nu.Scan("01968727-8c7e-8000-87cb-bdba4f634d9f")
+if err := nu.Scan(uuidV8String); err != nil {
+	fmt.Println(err)
+}
 fmt.Println(nu.Validate())
 ```
 **Result:**
@@ -56,7 +59,6 @@ fmt.Println(nu.Validate())
 ### Bytes
 将 UUID 作为 16 字节切片返回。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -71,7 +73,6 @@ fmt.Printf("%x\n", uu.Bytes())
 ### Equal
 比较两个 UUID 是否相等。如果两个 UUID 表示相同的值，则返回 true。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
 	fmt.Println(err)
@@ -87,7 +88,6 @@ true
 ### Info
 返回 UUID 的可读摘要：版本、变体、时间戳、序列、节点和 POSIX。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -133,8 +133,6 @@ fmt.Println(u8.Node())
 ### Posix
 返回 UUID 版本 V2 的 POSIX UID/GID。其他版本返回 0。
 ```go
-uuidPosType := 0
-uuidPosValue := 501
 u2 := uuid.NewV2(uuidPosType, uuidPosValue)
 fmt.Println(u2.Posix())
 ```
@@ -146,7 +144,6 @@ UID 501
 ### Sequence
 返回 UUID 版本 V1、V2、V6 和 V7 的时钟序列字段。其他版本返回 0。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -161,7 +158,6 @@ fmt.Println(uu.Sequence())
 ### String
 返回 UUID 的规范文本形式：8-4-4-4-12 十六进制数字，用连字符分隔。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -176,7 +172,6 @@ fmt.Println(uu.String())
 ### Timestamp
 返回嵌入在 UUID 版本 V1、V2、V6 和 V7 中的时间戳。其他版本返回零时间。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -191,7 +186,6 @@ fmt.Println(uu.Timestamp())
 ### Validate
 验证 UUID，成功时返回 UUID 版本，失败时返回错误。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -206,7 +200,6 @@ fmt.Println(uu.Validate())
 ### Variant
 返回 UUID 变体号。有效的 UUID 返回 1（RFC 4122 标准）。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
@@ -221,7 +214,6 @@ fmt.Println(uu.Variant())
 ### Version
 返回 UUID 版本号（1 到 8）。对于 null UUID，返回 0。
 ```go
-uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 uu, err := uuid.Parse(uuidV8String)
 if err != nil {
     fmt.Println(err)
