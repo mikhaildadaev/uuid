@@ -225,9 +225,12 @@ func Test_Core_NewV1_Timestamp(t *testing.T) {
 	}
 }
 func Test_Core_NewV2(t *testing.T) {
-	for i := int(0); i < 2; i++ {
+	types := []POSIXType{POSIXUser, POSIXGroup, POSIXOrg, POSIXOther}
+	for i := int(0); i < len(types); i++ {
+		// POSIX тип
+		posixType := POSIXType(i)
 		// Генерация идентификаторов
-		ui := NewV2(i, i)
+		ui := NewV2(posixType, testPOSValue)
 		// Проверка вариантов
 		vt := ui.Variant()
 		if vt != variantRFC4122 {
@@ -1284,7 +1287,7 @@ func Test_UUID_Init(t *testing.T) {
 var (
 	testNameString               = "md.local"
 	testNodeID                   = 1995
-	testPOSType                  = 0
+	testPOSType                  = POSIXUser
 	testPOSValue                 = 510
 	testUUIDErrByteEmpty         = []byte{}
 	testUUIDErrByteLengthLong    = [17]byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
