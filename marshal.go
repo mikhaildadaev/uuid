@@ -16,8 +16,10 @@
 package uuid
 
 import (
+	"encoding"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 )
 
 // Public methods
@@ -47,7 +49,7 @@ func (uuid *UUID) UnmarshalJSON(data []byte) error {
 	}
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
-		return ErrInvalidUUIDString
+		return fmt.Errorf("uuid: %w", err)
 	}
 	return uuid.UnmarshalText([]byte(s))
 }
@@ -121,7 +123,7 @@ func (nulluuid *NullUUID) UnmarshalJSON(data []byte) error {
 	}
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
-		return err
+		return fmt.Errorf("uuid: %w", err)
 	}
 	if err := nulluuid.UUID.UnmarshalText([]byte(s)); err != nil {
 		return err
@@ -141,6 +143,22 @@ func (nulluuid *NullUUID) UnmarshalText(data []byte) error {
 	nulluuid.Valid = true
 	return nil
 }
+
+// Private variables
+var (
+	_ json.Marshaler             = NullUUID{}
+	_ json.Marshaler             = UUID{}
+	_ json.Unmarshaler           = &NullUUID{}
+	_ json.Unmarshaler           = &UUID{}
+	_ encoding.BinaryMarshaler   = NullUUID{}
+	_ encoding.BinaryMarshaler   = UUID{}
+	_ encoding.BinaryUnmarshaler = &NullUUID{}
+	_ encoding.BinaryUnmarshaler = &UUID{}
+	_ encoding.TextMarshaler     = NullUUID{}
+	_ encoding.TextMarshaler     = UUID{}
+	_ encoding.TextUnmarshaler   = &NullUUID{}
+	_ encoding.TextUnmarshaler   = &UUID{}
+)
 
 // Private functions
 func marshalJSON(uuid UUID) []byte {

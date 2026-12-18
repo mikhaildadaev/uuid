@@ -16,6 +16,7 @@
 package uuid
 
 import (
+	"database/sql"
 	"database/sql/driver"
 )
 
@@ -78,3 +79,11 @@ func scanUUID(src any) (UUID, bool, error) {
 		return UUID{}, false, ErrUnsupportedUUIDType
 	}
 }
+
+// Private variables
+var (
+	_ driver.Valuer = NullUUID{}
+	_ driver.Valuer = UUID{}
+	_ sql.Scanner   = &NullUUID{}
+	_ sql.Scanner   = &UUID{}
+)
