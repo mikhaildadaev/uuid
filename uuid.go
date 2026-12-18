@@ -280,7 +280,7 @@ func getTimeNanoAndSequence(v string) (ts uint64, sq uint32) {
 		}
 	}
 }
-func getPOSIX(p int) (pi uint32) {
+func getPOSIX(p POSIXType) (pi uint32) {
 	if initError != nil {
 		return 0
 	}
