@@ -80,7 +80,7 @@ null
 ```
 
 ### UnmarshalBinary
-从 16 字节的二进制表示中解码 NullUUID。空切片会将 Valid 设为 false。根据输入设置 `Valid`。
+空切片会将 `Valid` 设为 false。16 字节切片会将 `Valid` 设为 true。其他长度返回 `ErrInvalidUUIDLength`。
 ```go
 var nu uuid.NullUUID
 data := []byte{}
@@ -237,7 +237,7 @@ fmt.Println(string(data))
 ```
 
 ### UnmarshalBinary
-从 16 字节的二进制表示中解码 UUID。空切片会将 UUID 重置为零值。如果输入长度不是恰好 16 字节，则返回错误。
+从 16 字节的二进制表示中解码 UUID。如果输入长度不是恰好 16 字节，则返回错误。
 ```go
 var uu uuid.UUID
 uuidV8Binary := []byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
@@ -253,7 +253,7 @@ fmt.Println(uu.String())
 ```
 
 ### UnmarshalJSON
-从 Json 编码的字符串中解码 UUID。仅接受带引号的形式（`"..."`）；格式无效时返回错误。接受 `null` 并将 UUID 重置为零值。
+从 Json 编码的字符串中解码 UUID。仅接受带引号的形式（`"..."`）。`null` 返回 `ErrNullUUIDNotAllowed`，因为 `UUID` 不是 nullable — 如需 nullable UUID，请使用 `NullUUID`。
 ```go
 var uu uuid.UUID
 uuidV8Json := []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
@@ -266,12 +266,11 @@ err = uu.UnmarshalJSON([]byte(`null`))
 if err != nil {
     fmt.Println(err)
 }
-fmt.Println(uu.IsZero())
 ```
 **Result:**
 ```text
 01968727-8c7e-8000-87cb-bdba4f634d9f
-true
+null UUID not allowed
 ```
 
 ### UnmarshalText

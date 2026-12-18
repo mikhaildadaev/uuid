@@ -10,7 +10,7 @@ outline: deep
 
 ## NULLUUID
 ### MarshalBinary
-Кодирует NullUUID в 16-байтовое бинарное представление. Для null-значения возвращает nil.
+Пустой слайс устанавливает Valid в false. 16-байтовый слайс устанавливает Valid в true. Любая другая длина возвращает ErrInvalidUUIDLength.
 ```go
 var nu uuid.NullUUID
 data, err := nu.MarshalBinary()
@@ -237,7 +237,7 @@ fmt.Println(string(data))
 ```
 
 ### UnmarshalBinary
-Декодирует UUID из 16-байтового бинарного представления. Пустой слайс сбрасывает UUID в нулевой. Возвращает ошибку, если входные данные не ровно 16 байтов.
+Декодирует UUID из 16-байтового бинарного представления. Возвращает ошибку, если входные данные не ровно 16 байтов.
 ```go
 var uu uuid.UUID
 uuidV8Binary := []byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
@@ -253,7 +253,7 @@ fmt.Println(uu.String())
 ```
 
 ### UnmarshalJSON
-Декодирует UUID из Json-строки. Принимает только форму в кавычках (`"..."`); возвращает ошибку при неверном формате. `null` принимается и сбрасывает UUID в нулевой.
+Декодирует UUID из Json-строки. Принимает только форму в кавычках (`"..."`). `null` возвращает `ErrNullUUIDNotAllowed`, так как `UUID` не nullable — используйте NullUUID для nullable UUID.
 ```go
 var uu uuid.UUID
 uuidV8Json := []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
@@ -266,12 +266,11 @@ err = uu.UnmarshalJSON([]byte(`null`))
 if err != nil {
     fmt.Println(err)
 }
-fmt.Println(uu.IsZero())
 ```
 **Result:**
 ```text
 01968727-8c7e-8000-87cb-bdba4f634d9f
-true
+null UUID not allowed
 ```
 
 ### UnmarshalText

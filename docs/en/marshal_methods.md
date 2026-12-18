@@ -80,7 +80,7 @@ null
 ```
 
 ### UnmarshalBinary
-Decodes a NullUUID from its 16-byte binary representation. An empty slice sets Valid to false. Sets `Valid` based on the input.
+Decodes a NullUUID from its 16-byte binary representation. An empty slice sets `Valid` to false; a 16-byte slice sets `Valid` to true. Any other length returns `ErrInvalidUUIDLength`.
 ```go
 var nu uuid.NullUUID
 data := []byte{}
@@ -106,7 +106,7 @@ UUID: 01968727-8c7e-8000-87cb-bdba4f634d9f
 ```
 
 ### UnmarshalJSON
-Decodes a NullUUID from a Json-encoded string. Accepts `null` for SQL NULL or a valid UUID string.
+Decodes a NullUUID from a Json-encoded string. Accepts `null` for SQL NULL or a valid UUID string. Sets `Valid` based on the input.
 ```go
 var nu uuid.NullUUID
 data := []byte(`null`)
@@ -237,7 +237,7 @@ fmt.Println(string(data))
 ```
 
 ### UnmarshalBinary
-Decodes a UUID from its 16-byte binary representation. An empty slice resets the UUID to zero. An error is returned if the input is not exactly 16 bytes long.
+Decodes a UUID from its 16-byte binary representation. An error is returned if the input is not exactly 16 bytes long.
 ```go
 var uu uuid.UUID
 uuidV8Binary := []byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
@@ -253,7 +253,7 @@ fmt.Println(uu.String())
 ```
 
 ### UnmarshalJSON
-Decodes a UUID from a Json-encoded string. Accepts only quoted form (`"..."`); returns an error if the format is invalid. `null` is accepted and resets the UUID to zero.
+Decodes a UUID from a Json-encoded string. Accepts only quoted form (`"..."`). `null` returns `ErrNullUUIDNotAllowed` because `UUID` is not nullable — use `NullUUID` for nullable UUIDs.
 ```go
 var uu uuid.UUID
 uuidV8Json := []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
@@ -266,12 +266,11 @@ err = uu.UnmarshalJSON([]byte(`null`))
 if err != nil {
     fmt.Println(err)
 }
-fmt.Println(uu.IsZero())
 ```
 **Result:**
 ```text
 01968727-8c7e-8000-87cb-bdba4f634d9f
-true
+null UUID not allowed
 ```
 
 ### UnmarshalText
