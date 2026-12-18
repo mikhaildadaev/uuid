@@ -19,7 +19,6 @@ import (
 	"crypto/md5"
 	"crypto/sha1"
 	"encoding/binary"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"strings"
@@ -32,7 +31,7 @@ type UUID [16]byte
 // Public constants
 const (
 	Author  = "Mikhail Dadaev"
-	Version = "2.0.2"
+	Version = "2.0.3"
 )
 
 // Public variables
@@ -252,13 +251,45 @@ func GetVersion() string {
 	return Version
 }
 func Parse(str string) (UUID, error) {
-	var ln = strings.NewReplacer("{", "", "}", "", "-", "").Replace(str)
+	if len(str) >= 2 && str[0] == '{' && str[len(str)-1] == '}' {
+		str = str[1 : len(str)-1]
+	}
 	var ui UUID
-	if len(ln) != 32 {
+	switch len(str) {
+	case 36:
+		if str[8] != '-' || str[13] != '-' || str[18] != '-' || str[23] != '-' {
+			return UUID{}, ErrInvalidUUIDString
+		}
+	case 32:
+	default:
 		return UUID{}, ErrInvalidUUIDLength
 	}
-	if _, err := hex.Decode(ui[:], []byte(ln)); err != nil {
-		return UUID{}, ErrInvalidUUIDString
+	n := 0
+	hi := true
+	for i := 0; i < len(str); i++ {
+		c := str[i]
+		if c == '-' {
+			continue
+		}
+		var v byte
+		switch {
+		case c >= '0' && c <= '9':
+			v = c - '0'
+		case c >= 'a' && c <= 'f':
+			v = c - 'a' + 10
+		case c >= 'A' && c <= 'F':
+			v = c - 'A' + 10
+		default:
+			return UUID{}, ErrInvalidUUIDString
+		}
+		if hi {
+			ui[n] = v << 4
+			hi = false
+		} else {
+			ui[n] |= v
+			n++
+			hi = true
+		}
 	}
 	return ui, nil
 }
