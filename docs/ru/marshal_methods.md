@@ -44,7 +44,7 @@ if err != nil {
 fmt.Println(string(data))
 uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 nu.Scan(uuidV8String)
-data, err := nu.MarshalJSON()
+data, err = nu.MarshalJSON()
 if err != nil {
     fmt.Println(err)
 }
@@ -67,7 +67,7 @@ if err != nil {
 fmt.Println(string(data))
 uuidV8String := "01968727-8c7e-8000-87cb-bdba4f634d9f"
 nu.Scan(uuidV8String)
-data, err := nu.MarshalText()
+data, err = nu.MarshalText()
 if err != nil {
     fmt.Println(err)
 }
