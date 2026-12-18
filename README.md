@@ -1,6 +1,6 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/mikhaildadaev/uuid/blob/main/LICENSE.md)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/mikhaildadaev/uuid)](https://github.com/mikhaildadaev/uuid)
-[![Go Reference](https://pkg.go.dev/badge/github.com/mikhaildadaev/uuid.svg)](https://pkg.go.dev/github.com/mikhaildadaev/uuid)
+[![Go Reference](https://pkg.go.dev/badge/github.com/mikhaildadaev/uuid/v2.svg)](https://pkg.go.dev/github.com/mikhaildadaev/uuid/v2)
 [![CI](https://github.com/mikhaildadaev/uuid/actions/workflows/ci.yml/badge.svg)](https://github.com/mikhaildadaev/uuid/actions/workflows/ci.yml)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/mikhaildadaev/uuid)
 
@@ -10,12 +10,12 @@ A high-performance, zero-allocation platform for UUID versions 1-8.
 
 ## Go
 ```bash
-go get github.com/mikhaildadaev/uuid
+go get github.com/mikhaildadaev/uuid/v2
 ```
 
 > **Info**
 > 
-> The latest stable version of `uuid` is **v1.26.12**.
+> The latest stable version of uuid is **v2.0.1**
 
 ### Run Tests
 ```bash
@@ -87,7 +87,7 @@ Pure generation and serialization overhead. Benchmarks write to `io.Discard` —
 import (
     "fmt"
     "log"
-    "github.com/mikhaildadaev/uuid"
+    "github.com/mikhaildadaev/uuid/v2"
 )
 func main() {
     name := "github.com/mikhaildadaev/uuid"
