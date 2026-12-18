@@ -4,11 +4,11 @@ outline: deep
 
 # Go
 ```bash
-go get github.com/mikhaildadaev/uuid
+go get github.com/mikhaildadaev/uuid/v2
 ```
 
 ::: info **Информация**
-Последняя стабильная версия `uuid` — **v1.26.12**.
+Последняя стабильная версия `uuid` — **v2.0.1**
 :::
 
 ## Run Tests
