@@ -32,9 +32,6 @@ func (uuid *UUID) Scan(src any) error {
 	return nil
 }
 func (uuid UUID) Value() (driver.Value, error) {
-	if uuid.IsZero() {
-		return nil, nil
-	}
 	return uuid.String(), nil
 }
 func (nulluuid *NullUUID) Scan(src any) error {
@@ -63,7 +60,10 @@ func scanUUID(src any) (UUID, bool, error) {
 			return UUID{}, false, nil
 		}
 		u, err := Parse(src)
-		return u, err == nil, err
+		if err != nil {
+			return UUID{}, false, err
+		}
+		return u, true, nil
 	case []byte:
 		if len(src) == 0 {
 			return UUID{}, false, nil

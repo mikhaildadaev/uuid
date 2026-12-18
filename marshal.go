@@ -123,11 +123,9 @@ func (nulluuid *NullUUID) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &s); err != nil {
 		return err
 	}
-	u, err := Parse(s)
-	if err != nil {
+	if err := nulluuid.UUID.UnmarshalText([]byte(s)); err != nil {
 		return err
 	}
-	nulluuid.UUID = u
 	nulluuid.Valid = true
 	return nil
 }
