@@ -91,7 +91,9 @@ func ExampleParse() {
 func ExampleNullUUID_IsZero() {
 	var nu uuid.NullUUID
 	fmt.Println(nu.IsZero())
-	nu.Scan(uuidV8String)
+	if err := nu.Scan(uuidV8String); err != nil {
+		fmt.Println(err)
+	}
 	fmt.Println(nu.IsZero())
 	// Output:
 	// true
@@ -100,7 +102,9 @@ func ExampleNullUUID_IsZero() {
 func ExampleNullUUID_String() {
 	var nu uuid.NullUUID
 	fmt.Println(nu.String())
-	nu.Scan(uuidV8String)
+	if err := nu.Scan(uuidV8String); err != nil {
+		fmt.Println(err)
+	}
 	fmt.Println(nu.String())
 	// Output:
 	// 00000000-0000-0000-0000-000000000000
@@ -109,7 +113,9 @@ func ExampleNullUUID_String() {
 func ExampleNullUUID_Validate() {
 	var nu uuid.NullUUID
 	fmt.Println(nu.Validate())
-	nu.Scan(uuidV8String)
+	if err := nu.Scan(uuidV8String); err != nil {
+		fmt.Println(err)
+	}
 	fmt.Println(nu.Validate())
 	// Output:
 	// <nil>
@@ -139,7 +145,9 @@ func ExampleNullUUID_MarshalJSON() {
 		fmt.Println(err)
 	}
 	fmt.Println(string(data))
-	nu.Scan(uuidV8String)
+	if err := nu.Scan(uuidV8String); err != nil {
+		fmt.Println(err)
+	}
 	data, err = nu.MarshalJSON()
 	if err != nil {
 		fmt.Println(err)
@@ -168,14 +176,12 @@ func ExampleNullUUID_MarshalText() {
 }
 func ExampleNullUUID_UnmarshalBinary() {
 	var nu uuid.NullUUID
-	data := []byte{}
-	if err := nu.UnmarshalBinary(data); err != nil {
+	if err := nu.UnmarshalBinary(uuidV8Nil); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println("Valid:", nu.Valid)
 	fmt.Println("UUID:", nu.UUID)
-	data = uuidV8Binary
-	if err := nu.UnmarshalBinary(data); err != nil {
+	if err := nu.UnmarshalBinary(uuidV8Binary); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println("Valid:", nu.Valid)
@@ -188,14 +194,12 @@ func ExampleNullUUID_UnmarshalBinary() {
 }
 func ExampleNullUUID_UnmarshalJSON() {
 	var nu uuid.NullUUID
-	data := []byte(`null`)
-	if err := nu.UnmarshalJSON(data); err != nil {
+	if err := nu.UnmarshalJSON(uuidV8Null); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println("Valid:", nu.Valid)
 	fmt.Println("UUID:", nu.UUID)
-	data = []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
-	if err := nu.UnmarshalJSON(data); err != nil {
+	if err := nu.UnmarshalJSON(uuidV8Json); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println("Valid:", nu.Valid)
@@ -208,14 +212,12 @@ func ExampleNullUUID_UnmarshalJSON() {
 }
 func ExampleNullUUID_UnmarshalText() {
 	var nu uuid.NullUUID
-	data := []byte("")
-	if err := nu.UnmarshalText(data); err != nil {
+	if err := nu.UnmarshalText(uuidV8Nil); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println("Valid:", nu.Valid)
 	fmt.Println("UUID:", nu.UUID)
-	data = uuidV8Text
-	if err := nu.UnmarshalText(data); err != nil {
+	if err := nu.UnmarshalText(uuidV8Text); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println("Valid:", nu.Valid)
@@ -248,7 +250,9 @@ func ExampleNullUUID_Value() {
 	var nu uuid.NullUUID
 	value, _ := nu.Value()
 	fmt.Println(value)
-	nu.Scan(uuidV8String)
+	if err := nu.Scan(uuidV8String); err != nil {
+		fmt.Println(err)
+	}
 	value, _ = nu.Value()
 	fmt.Println(value)
 	// Output:
@@ -372,8 +376,9 @@ func ExampleUUID_MarshalBinary() {
 	if err != nil {
 		fmt.Println(err)
 	}
-	fmt.Printf("%x", data)
-	// Output: 019687278c7e800087cbbdba4f634d9f
+	fmt.Printf("%x\n", data)
+	// Output:
+	// 019687278c7e800087cbbdba4f634d9f
 }
 func ExampleUUID_MarshalJSON() {
 	uu, err := uuid.Parse(uuidV8String)
@@ -385,7 +390,15 @@ func ExampleUUID_MarshalJSON() {
 		fmt.Println(err)
 	}
 	fmt.Println(string(data))
-	// Output: "01968727-8c7e-8000-87cb-bdba4f634d9f"
+	var zero uuid.UUID
+	data, err = zero.MarshalJSON()
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(string(data))
+	// Output:
+	// "01968727-8c7e-8000-87cb-bdba4f634d9f"
+	// "00000000-0000-0000-0000-000000000000"
 }
 func ExampleUUID_MarshalText() {
 	uu, err := uuid.Parse(uuidV8String)
@@ -397,7 +410,15 @@ func ExampleUUID_MarshalText() {
 		fmt.Println(err)
 	}
 	fmt.Println(string(data))
-	// Output: 01968727-8c7e-8000-87cb-bdba4f634d9f
+	var zero uuid.UUID
+	data, err = zero.MarshalText()
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(string(data))
+	// Output:
+	// 01968727-8c7e-8000-87cb-bdba4f634d9f
+	// 00000000-0000-0000-0000-000000000000
 }
 func ExampleUUID_UnmarshalBinary() {
 	var uu uuid.UUID
@@ -405,7 +426,8 @@ func ExampleUUID_UnmarshalBinary() {
 		fmt.Println(err)
 	}
 	fmt.Println(uu.String())
-	// Output: 01968727-8c7e-8000-87cb-bdba4f634d9f
+	// Output:
+	// 01968727-8c7e-8000-87cb-bdba4f634d9f
 }
 func ExampleUUID_UnmarshalJSON() {
 	var uu uuid.UUID
@@ -413,7 +435,11 @@ func ExampleUUID_UnmarshalJSON() {
 		fmt.Println(err)
 	}
 	fmt.Println(uu.String())
+	if err := uu.UnmarshalJSON(uuidV8Null); err != nil {
+		fmt.Println(err)
+	}
 	// Output: 01968727-8c7e-8000-87cb-bdba4f634d9f
+	// null UUID not allowed
 }
 func ExampleUUID_UnmarshalText() {
 	var uu uuid.UUID
@@ -425,13 +451,16 @@ func ExampleUUID_UnmarshalText() {
 }
 func ExampleUUID_Scan() {
 	var uu uuid.UUID
-	err := uu.Scan(uuidV8String)
-	if err != nil {
+	if err := uu.Scan(uuidV8String); err != nil {
 		fmt.Println(err)
 	}
 	fmt.Println(uu.String())
+	if err := uu.Scan(nil); err != nil {
+		fmt.Println(err)
+	}
 	// Output:
 	// 01968727-8c7e-8000-87cb-bdba4f634d9f
+	// null UUID not allowed
 }
 func ExampleUUID_Value() {
 	uu, err := uuid.Parse(uuidV8String)
@@ -443,8 +472,15 @@ func ExampleUUID_Value() {
 		fmt.Println(err)
 	}
 	fmt.Println(value)
+	var zero uuid.UUID
+	value, err = zero.Value()
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(value)
 	// Output:
 	// 01968727-8c7e-8000-87cb-bdba4f634d9f
+	// 00000000-0000-0000-0000-000000000000
 }
 
 // Private variables
@@ -455,6 +491,8 @@ var (
 	uuidPosValue = 501
 	uuidV8Binary = []byte{0x01, 0x96, 0x87, 0x27, 0x8c, 0x7e, 0x80, 0x00, 0x87, 0xcb, 0xbd, 0xba, 0x4f, 0x63, 0x4d, 0x9f}
 	uuidV8Json   = []byte(`"01968727-8c7e-8000-87cb-bdba4f634d9f"`)
+	uuidV8Nil    = []byte("")
+	uuidV8Null   = []byte(`null`)
 	uuidV8String = "01968727-8c7e-8000-87cb-bdba4f634d9f"
 	uuidV8Text   = []byte("01968727-8c7e-8000-87cb-bdba4f634d9f")
 )
