@@ -1014,8 +1014,8 @@ func Test_Marshal_Binary(t *testing.T) {
 				t.Errorf("MarshalBinary() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
-			if tt.uuid.IsZero() && data != nil {
-				t.Error("null UUID should marshal to nil slice")
+			if len(data) != 16 {
+				t.Errorf("MarshalBinary() returned %d bytes, want 16", len(data))
 			}
 			if !tt.uuid.IsZero() && !bytes.Equal(data, tt.uuid[:]) {
 				t.Error("marshaled data doesn't match UUID bytes")
@@ -1040,7 +1040,7 @@ func Test_Marshal_Binary(t *testing.T) {
 		}
 	})
 }
-func Test_Marshal_Json(t *testing.T) {
+func Test_Marshal_JSON(t *testing.T) {
 	tests := []struct {
 		name    string
 		u       UUID
@@ -1050,7 +1050,7 @@ func Test_Marshal_Json(t *testing.T) {
 		{
 			name:    "Null",
 			u:       NullUUIDBinary,
-			want:    "null",
+			want:    `"00000000-0000-0000-0000-000000000000"`,
 			wantErr: false,
 		},
 		{
@@ -1062,35 +1062,32 @@ func Test_Marshal_Json(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// MarshalJson
-			json, err := tt.u.MarshalJson()
+			// MarshalJSON
+			json, err := tt.u.MarshalJSON()
 			if (err != nil) != tt.wantErr {
 				t.Errorf("MarshalJSON() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
 			if string(json) != tt.want {
-				t.Errorf("MarshalJson() = %s, want %s", json, tt.want)
+				t.Errorf("MarshalJSON() = %s, want %s", json, tt.want)
 			}
-			if tt.u.IsZero() {
-				return
-			}
-			// UnmarshalJson
+			// UnmarshalJSON
 			var u UUID
-			err = u.UnmarshalJson(json)
+			err = u.UnmarshalJSON(json)
 			if (err != nil) != tt.wantErr {
-				t.Errorf("UnmarshalJson() error = %v, wantErr %v", err, tt.wantErr)
+				t.Errorf("UnmarshalJSON() error = %v, wantErr %v", err, tt.wantErr)
 				return
 			}
 			if u != tt.u {
-				t.Errorf("UnmarshalJson() = %v, want %v", u, tt.u)
+				t.Errorf("UnmarshalJSON() = %v, want %v", u, tt.u)
 			}
 		})
 	}
 	t.Run("Invalid", func(t *testing.T) {
 		var u UUID
-		err := u.UnmarshalJson([]byte(`"invalid"`))
+		err := u.UnmarshalJSON([]byte(`"invalid"`))
 		if err == nil {
-			t.Error("UnmarshalJson() expected error, got null")
+			t.Error("UnmarshalJSON() expected error, got null")
 		}
 	})
 }
