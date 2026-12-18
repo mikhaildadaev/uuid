@@ -32,7 +32,7 @@ type UUID [16]byte
 // Public constants
 const (
 	Author  = "Mikhail Dadaev"
-	Version = "1.26.12"
+	Version = "2.0.2"
 )
 
 // Public variables
