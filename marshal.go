@@ -22,14 +22,12 @@ import (
 
 // Public methods
 func (uuid UUID) MarshalBinary() ([]byte, error) {
-	return uuid[:], nil
+	buf := make([]byte, 16)
+	copy(buf, uuid[:])
+	return buf, nil
 }
 func (uuid UUID) MarshalJSON() ([]byte, error) {
-	buf := make([]byte, 38)
-	buf[0] = '"'
-	encodeHex(buf[1:37], uuid)
-	buf[37] = '"'
-	return buf, nil
+	return marshalJSON(uuid), nil
 }
 func (uuid UUID) MarshalText() ([]byte, error) {
 	buf := make([]byte, 36)
@@ -37,10 +35,6 @@ func (uuid UUID) MarshalText() ([]byte, error) {
 	return buf, nil
 }
 func (uuid *UUID) UnmarshalBinary(data []byte) error {
-	if len(data) == 0 {
-		*uuid = UUID{}
-		return nil
-	}
 	if len(data) != 16 {
 		return ErrInvalidUUIDLength
 	}
@@ -49,13 +43,13 @@ func (uuid *UUID) UnmarshalBinary(data []byte) error {
 }
 func (uuid *UUID) UnmarshalJSON(data []byte) error {
 	if len(data) == 4 && string(data) == "null" {
-		*uuid = UUID{}
-		return nil
+		return ErrNullUUIDNotAllowed
 	}
-	if len(data) < 2 || data[0] != '"' || data[len(data)-1] != '"' {
+	var s string
+	if err := json.Unmarshal(data, &s); err != nil {
 		return ErrInvalidUUIDString
 	}
-	return uuid.UnmarshalText(data[1 : len(data)-1])
+	return uuid.UnmarshalText([]byte(s))
 }
 func (uuid *UUID) UnmarshalText(data []byte) error {
 	if len(data) == 0 {
@@ -88,17 +82,15 @@ func (nulluuid NullUUID) MarshalBinary() ([]byte, error) {
 	if !nulluuid.Valid {
 		return nil, nil
 	}
-	return nulluuid.UUID[:], nil
+	buf := make([]byte, 16)
+	copy(buf, nulluuid.UUID[:])
+	return buf, nil
 }
 func (nulluuid NullUUID) MarshalJSON() ([]byte, error) {
 	if !nulluuid.Valid {
 		return []byte("null"), nil
 	}
-	buf := make([]byte, 38)
-	buf[0] = '"'
-	encodeHex(buf[1:37], nulluuid.UUID)
-	buf[37] = '"'
-	return buf, nil
+	return marshalJSON(nulluuid.UUID), nil
 }
 func (nulluuid NullUUID) MarshalText() ([]byte, error) {
 	if !nulluuid.Valid {
@@ -150,4 +142,13 @@ func (nulluuid *NullUUID) UnmarshalText(data []byte) error {
 	}
 	nulluuid.Valid = true
 	return nil
+}
+
+// Private functions
+func marshalJSON(uuid UUID) []byte {
+	buf := make([]byte, 38)
+	buf[0] = '"'
+	encodeHex(buf[1:37], uuid)
+	buf[37] = '"'
+	return buf
 }
