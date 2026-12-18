@@ -21,40 +21,24 @@ import (
 )
 
 // Public methods
-func (uuid *UUID) MarshalBinary() ([]byte, error) {
-	if uuid.IsZero() {
-		return nil, nil
-	}
+func (uuid UUID) MarshalBinary() ([]byte, error) {
 	return uuid[:], nil
 }
-func (uuid *UUID) MarshalJson() ([]byte, error) {
-	if uuid.IsZero() {
-		return []byte("null"), nil
-	}
-	text, err := uuid.MarshalText()
-	if err != nil {
-		return nil, err
-	}
-	buf := make([]byte, 1, 38)
+func (uuid UUID) MarshalJSON() ([]byte, error) {
+	buf := make([]byte, 38)
 	buf[0] = '"'
-	buf = append(buf, text...)
-	buf = append(buf, '"')
+	encodeHex(buf[1:37], uuid)
+	buf[37] = '"'
 	return buf, nil
 }
-func (uuid *UUID) MarshalText() ([]byte, error) {
-	if uuid.IsZero() {
-		return []byte(NullUUIDString), nil
-	}
-	buf := initCachePool.Get().(*[36]byte)
-	defer initCachePool.Put(buf)
-	encodeHex(buf[:], *uuid)
-	out := make([]byte, 36)
-	copy(out, buf[:])
-	return out, nil
+func (uuid UUID) MarshalText() ([]byte, error) {
+	buf := make([]byte, 36)
+	encodeHex(buf, uuid)
+	return buf, nil
 }
 func (uuid *UUID) UnmarshalBinary(data []byte) error {
 	if len(data) == 0 {
-		*uuid = NullUUIDBinary
+		*uuid = UUID{}
 		return nil
 	}
 	if len(data) != 16 {
@@ -63,9 +47,9 @@ func (uuid *UUID) UnmarshalBinary(data []byte) error {
 	copy(uuid[:], data)
 	return nil
 }
-func (uuid *UUID) UnmarshalJson(data []byte) error {
+func (uuid *UUID) UnmarshalJSON(data []byte) error {
 	if len(data) == 4 && string(data) == "null" {
-		*uuid = NullUUIDBinary
+		*uuid = UUID{}
 		return nil
 	}
 	if len(data) < 2 || data[0] != '"' || data[len(data)-1] != '"' {
@@ -75,7 +59,7 @@ func (uuid *UUID) UnmarshalJson(data []byte) error {
 }
 func (uuid *UUID) UnmarshalText(data []byte) error {
 	if len(data) == 0 {
-		*uuid = NullUUIDBinary
+		*uuid = UUID{}
 		return nil
 	}
 	j := 0
@@ -95,39 +79,38 @@ func (uuid *UUID) UnmarshalText(data []byte) error {
 	if j != 32 {
 		return ErrInvalidUUIDLength
 	}
-	_, err := hex.Decode(uuid[:], raw[:])
-	if err != nil {
+	if _, err := hex.Decode(uuid[:], raw[:]); err != nil {
 		return ErrInvalidUUIDString
 	}
 	return nil
 }
 func (nulluuid NullUUID) MarshalBinary() ([]byte, error) {
-	if nulluuid.Valid {
-		return nulluuid.UUID[:], nil
-	}
-	return []byte(nil), nil
-}
-func (nulluuid NullUUID) MarshalJson() ([]byte, error) {
-	if !nulluuid.Valid {
-		return []byte("null"), nil
-	}
-	buf := initCachePool.Get().(*[36]byte)
-	defer initCachePool.Put(buf)
-	encodeHex(buf[:], nulluuid.UUID)
-	out := make([]byte, 38)
-	out[0] = '"'
-	copy(out[1:], buf[:])
-	out[37] = '"'
-	return out, nil
-}
-func (nulluuid NullUUID) MarshalText() ([]byte, error) {
 	if !nulluuid.Valid {
 		return nil, nil
 	}
-	return nulluuid.UUID.MarshalText()
+	return nulluuid.UUID[:], nil
+}
+func (nulluuid NullUUID) MarshalJSON() ([]byte, error) {
+	if !nulluuid.Valid {
+		return []byte("null"), nil
+	}
+	buf := make([]byte, 38)
+	buf[0] = '"'
+	encodeHex(buf[1:37], nulluuid.UUID)
+	buf[37] = '"'
+	return buf, nil
+}
+func (nulluuid NullUUID) MarshalText() ([]byte, error) {
+	if !nulluuid.Valid {
+		return []byte("null"), nil
+	}
+	buf := make([]byte, 36)
+	encodeHex(buf, nulluuid.UUID)
+	return buf, nil
 }
 func (nulluuid *NullUUID) UnmarshalBinary(data []byte) error {
 	if len(data) == 0 {
+		nulluuid.UUID = UUID{}
 		nulluuid.Valid = false
 		return nil
 	}
@@ -138,9 +121,10 @@ func (nulluuid *NullUUID) UnmarshalBinary(data []byte) error {
 	nulluuid.Valid = true
 	return nil
 }
-func (nulluuid *NullUUID) UnmarshalJson(data []byte) error {
-	if string(data) == "null" {
-		nulluuid.UUID, nulluuid.Valid = UUID{}, false
+func (nulluuid *NullUUID) UnmarshalJSON(data []byte) error {
+	if len(data) == 4 && string(data) == "null" {
+		nulluuid.UUID = UUID{}
+		nulluuid.Valid = false
 		return nil
 	}
 	var s string
@@ -151,12 +135,14 @@ func (nulluuid *NullUUID) UnmarshalJson(data []byte) error {
 	if err != nil {
 		return err
 	}
-	nulluuid.UUID, nulluuid.Valid = u, true
+	nulluuid.UUID = u
+	nulluuid.Valid = true
 	return nil
 }
 func (nulluuid *NullUUID) UnmarshalText(data []byte) error {
-	if len(data) == 0 {
-		nulluuid.UUID, nulluuid.Valid = NullUUIDBinary, false
+	if len(data) == 0 || (len(data) == 4 && string(data) == "null") {
+		nulluuid.UUID = UUID{}
+		nulluuid.Valid = false
 		return nil
 	}
 	if err := nulluuid.UUID.UnmarshalText(data); err != nil {
