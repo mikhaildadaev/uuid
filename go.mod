@@ -1,3 +1,3 @@
-module github.com/mikhaildadaev/uuid
+module github.com/mikhaildadaev/uuid/v2
 
 go 1.24.0
