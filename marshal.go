@@ -17,7 +17,6 @@ package uuid
 
 import (
 	"encoding"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 )
@@ -58,26 +57,11 @@ func (uuid *UUID) UnmarshalText(data []byte) error {
 		*uuid = UUID{}
 		return nil
 	}
-	j := 0
-	var raw [32]byte
-	for _, b := range data {
-		switch b {
-		case '{', '}', '-':
-			continue
-		default:
-			if j >= 32 {
-				return ErrInvalidUUIDLength
-			}
-			raw[j] = b
-			j++
-		}
+	u, err := Parse(string(data))
+	if err != nil {
+		return err
 	}
-	if j != 32 {
-		return ErrInvalidUUIDLength
-	}
-	if _, err := hex.Decode(uuid[:], raw[:]); err != nil {
-		return ErrInvalidUUIDString
-	}
+	*uuid = u
 	return nil
 }
 func (nulluuid NullUUID) MarshalBinary() ([]byte, error) {
