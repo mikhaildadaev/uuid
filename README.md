@@ -34,7 +34,7 @@ go test -race ./...
 - **Zero-Allocation** — Fast, allocator-free core routines on all hot paths.
 
 ### Limits
-- **V2**: `posix` should be `0..255`;
+- **V2**: `posid` must be a valid `POSIXType` (`0..3`), out-of-range values are clamped;
 - **V3/V5**: `name` should be `1..512` symbols (byte length);
 - **V8**: `node` should be `0..16383`;
 
