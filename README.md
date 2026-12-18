@@ -92,10 +92,11 @@ import (
 func main() {
     name := "github.com/mikhaildadaev/uuid"
     node := 1995
-    posix := 0
+    posID := 510
     uid := "01968727-8c7e-8000-87cb-bdba4f634d9f"
     fmt.Println(uuid.NewV1())
-    fmt.Println(uuid.NewV2(posix))
+    fmt.Println(uuid.NewV2(uuid.POSIXUser)) // POSIXUser with current UID/GID/OID
+	fmt.Println(uuid.NewV2(uuid.POSIXUser, posID)) // POSIXUser with explicit UID/GID/OID
     fmt.Println(uuid.NewV3(uuid.NameSpaceURL,name))
     fmt.Println(uuid.NewV4())
     fmt.Println(uuid.NewV5(uuid.NameSpaceURL,name))
