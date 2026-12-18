@@ -1233,7 +1233,7 @@ func Test_SQL_Value(t *testing.T) {
 		{
 			name:    "Null",
 			u:       NullUUIDBinary,
-			want:    nil,
+			want:    testUUIDVUNull,
 			wantErr: false,
 		},
 		{
