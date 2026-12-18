@@ -26,12 +26,21 @@ import (
 )
 
 // Public types
-type UUID [16]byte
+type (
+	POSIXType int
+	UUID      [16]byte
+)
 
 // Public constants
 const (
 	Author  = "Mikhail Dadaev"
 	Version = "2.0.3"
+)
+const (
+	POSIXUser  POSIXType = 0
+	POSIXGroup POSIXType = 1
+	POSIXOrg   POSIXType = 2
+	POSIXOther POSIXType = 3
 )
 
 // Public variables
@@ -85,13 +94,13 @@ func NewV1() UUID {
 	copy(uuid[10:16], mac[:])
 	return uuid
 }
-func NewV2(posType int, posValue ...int) UUID {
+func NewV2(posType POSIXType, posValue ...int) UUID {
 	initSync.Do(func() {
 		initError = initGlobal()
 	})
 	var pi uint32
 	var uuid UUID
-	// Проверка POSType (UID/GID и др.)
+	// Проверка POSType (UID/GID/OID и др.)
 	posType = max(0, min(posType, maxV2POSType))
 	if len(posValue) == 1 {
 		// Переданный POS-идентификатора
