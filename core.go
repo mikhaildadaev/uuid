@@ -253,7 +253,7 @@ func GetAuthor() string {
 	return Author
 }
 func GetCopyright() string {
-	Copyright := fmt.Sprintf("Copyright © 2022-%d %s. All rights reserved.", time.Now().Year(), Author)
+	Copyright := fmt.Sprintf("Copyright © 2026-%d %s. Licensed under Apache-2.0.", time.Now().Year(), Author)
 	return Copyright
 }
 func GetVersion() string {
