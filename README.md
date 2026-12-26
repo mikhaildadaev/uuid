@@ -5,8 +5,13 @@
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/mikhaildadaev/uuid)
 
 # UUID
+Universal Unique IDentifier - a high-performance, zero-allocation platform for UUID versions 1-8.
 
-A high-performance, zero-allocation platform for UUID versions 1-8.
+# License
+
+UUID is licensed under the [Apache License 2.0](https://github.com/mikhaildadaev/uuid/blob/main/LICENSE.md) —
+free of charge, including for commercial and proprietary use, subject to the terms of that license.
+For full details, please see the [LICENSE](https://github.com/mikhaildadaev/uuid/blob/main/LICENSE.md) file in the repository.
 
 ## Go
 ```bash
