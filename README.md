@@ -7,7 +7,7 @@
 # UUID
 Universal Unique IDentifier - a high-performance, zero-allocation platform for UUID versions 1-8.
 
-# License
+## License
 
 UUID is licensed under the [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) —
 free of charge, including for commercial and proprietary use, subject to the terms of that license.
