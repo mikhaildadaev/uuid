@@ -33,10 +33,10 @@ type (
 
 // Public constants
 const (
-	Author   string = "Mikhail Dadaev"
-	Language string = "go"
-	Name     string = "ulog"
-	Version  string = "2.0.3"
+	UuidAuthor   string = "Mikhail Dadaev"
+	UuidLanguage string = "go"
+	UuidName     string = "ulog"
+	UuidVersion  string = "2.0.3"
 )
 const (
 	POSIXUser  POSIXType = 0
@@ -252,14 +252,14 @@ func NewV8(nodeID int) UUID {
 
 // Public functions
 func GetAuthor() string {
-	return Author
+	return UuidAuthor
 }
 func GetCopyright() string {
-	Copyright := fmt.Sprintf("Copyright © 2026-%d %s. Licensed under Apache-2.0.", time.Now().Year(), Author)
+	Copyright := fmt.Sprintf("Copyright © 2026-%d %s. Licensed under Apache-2.0.", time.Now().Year(), UuidAuthor)
 	return Copyright
 }
 func GetVersion() string {
-	return Version
+	return UuidVersion
 }
 func Parse(str string) (UUID, error) {
 	if len(str) >= 2 && str[0] == '{' && str[len(str)-1] == '}' {
